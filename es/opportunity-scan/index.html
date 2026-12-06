@@ -14,7 +14,7 @@
 
   <meta
     name="description"
-    content="Evalúe su espacio fitness con el Gym Opportunity Scan: experiencia, entrenamiento, equipamiento, espacio, posicionamiento y potencial."
+    content="Solicite un Gym Opportunity Scan gratuito y sin compromiso para mejorar la experiencia de sus huéspedes y priorizar inversiones en el gimnasio de su hotel."
   >
 
   <meta
@@ -402,13 +402,15 @@
             Descubra dónde puede mejorar el espacio fitness de su hotel o resort antes de decidir qué debe cambiar.
           </p>
 
+          <p class="scan-free-note">Gratuito y sin compromiso.</p>
+
           <div class="scan-hero-actions">
 
             <a
               class="button button--sand"
               href="#request"
             >
-              Solicite su Gym Opportunity Scan
+              Solicite su Gym Opportunity Scan gratuito
               <span aria-hidden="true">→</span>
             </a>
 
@@ -814,6 +816,8 @@
 
         </div>
 
+        <p class="scan-free-note scan-free-note--form">Gratuito y sin compromiso.</p>
+
         <div class="form-progress">
 
           <div
@@ -835,7 +839,8 @@
         <form
           data-scan-form
           data-form-language="es"
-          novalidate
+          action="https://formspree.io/f/mbgjodrk"
+          method="post"
         >
 
           <!-- STEP 1 -->
@@ -922,14 +927,14 @@
               <div class="form-field">
 
                 <label for="website">
-                  Sitio web *
+                  Sitio web (opcional)
                 </label>
 
                 <input
                   id="website"
                   name="website"
                   type="url"
-                  required
+                  autocomplete="url"
                   placeholder="https://"
                 >
 
@@ -1012,11 +1017,11 @@
 
             <div class="form-field form-field--full">
 
-              <span class="form-label">
+              <span class="form-label" id="scan-challenge-label">
                 ¿Cuál es el principal motivo por el que está analizando ahora su espacio fitness? *
               </span>
 
-              <div class="choice-grid">
+              <div class="choice-grid" role="radiogroup" aria-labelledby="scan-challenge-label" aria-required="true">
 
                 <div class="choice-option">
 
