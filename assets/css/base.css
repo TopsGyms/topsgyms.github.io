@@ -164,7 +164,7 @@ p {
   top: 16px;
 }
 
-.js .reveal {
+.reveal-enabled .reveal {
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -172,7 +172,8 @@ p {
     transform 600ms var(--ease-premium);
 }
 
-.js .reveal.is-visible {
+.reveal-enabled .reveal.is-visible,
+.reveal-enabled .reveal:focus-within {
   opacity: 1;
   transform: none;
 }
@@ -190,7 +191,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(19, 51, 84, 0.34);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -249,7 +250,7 @@ p {
     scroll-behavior: auto !important;
   }
 
-  .js .reveal {
+  .reveal-enabled .reveal {
     opacity: 1;
     transform: none;
   }

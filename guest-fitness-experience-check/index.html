@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="Share the fitness experience of your hotel, resort or accommodation stay in under 60 seconds. Feedback is reviewed privately by TopsGyms."
+    content="Share private feedback on your hotel or resort gym with TopsGyms. Leave your email with your feedback to receive a free workout."
   >
 
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -22,14 +22,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TopsGyms">
   <meta property="og:title" content="Guest Fitness Experience Check | TopsGyms">
-  <meta property="og:description" content="Share your hospitality fitness experience in under 60 seconds. Feedback is reviewed privately by TopsGyms.">
+  <meta property="og:description" content="Share private feedback about your hotel gym experience and get a free workout by email.">
   <meta property="og:url" content="https://topsgyms.com/guest-fitness-experience-check/">
   <meta property="og:image" content="https://topsgyms.com/assets/img/og-home.png">
   <meta property="og:image:alt" content="TopsGyms Guest Fitness Experience Check">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Guest Fitness Experience Check | TopsGyms">
-  <meta name="twitter:description" content="Share your hotel, resort or accommodation fitness experience privately with TopsGyms.">
+  <meta name="twitter:description" content="Share private feedback about your hotel gym experience and get a free workout by email.">
   <meta name="twitter:image" content="https://topsgyms.com/assets/img/og-home.png">
 
   <link rel="icon" href="/assets/img/brandmark-navy.svg" type="image/svg+xml">
@@ -192,12 +192,12 @@
         </p>
 
         <p class="guest-check-support">
-          It takes less than a minute.
+          Complete the check and leave your email address. TopsGyms will send you a free workout you can do while travelling.
         </p>
 
         <div class="guest-check-actions">
           <a class="button button--sand" href="#experience-check">
-            Share Your Experience
+            Share Your Experience &amp; Get a Free Workout
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -289,11 +289,19 @@
             Choose whether you stayed at the property or represent it, then follow the relevant route inside the form.
           </p>
 
+          <p>
+            <strong>For hotel guests:</strong> Leave your email address to receive your free workout after submitting. You can also share feedback without requesting the workout.
+          </p>
+
         </div>
 
         <div class="guest-check-embed reveal reveal-delay-1">
 
-          <iframe data-tally-src="https://tally.so/embed/RGOJxP?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="100" frameborder="0" marginheight="0" marginwidth="0" title="Guest Fitness Experience Check"></iframe>
+          <p class="guest-check-form-fallback">
+            <a data-guest-check-link href="https://tally.so/r/RGOJxP">Open the Guest Fitness Check directly</a>
+          </p>
+
+          <iframe data-tally-src="https://tally.so/embed/RGOJxP?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" height="100" title="Guest Fitness Experience Check"></iframe>
 
           <script>
             (function () {
@@ -301,7 +309,9 @@
               if (!frame) return;
 
               var pageParameters = new URLSearchParams(window.location.search);
+              var directLink = document.querySelector("[data-guest-check-link]");
               var embedUrl = new URL(frame.dataset.tallySrc);
+              var directUrl = new URL(directLink.href);
 
               var safeValue = function (name) {
                 var value = pageParameters.get(name);
@@ -309,22 +319,52 @@
                 return value.trim().slice(0, 200);
               };
 
-              embedUrl.searchParams.set("source", "website");
-              embedUrl.searchParams.set(
-                "ref",
-                safeValue("ref") || "guest-fitness-experience-check"
-              );
+              [embedUrl, directUrl].forEach(function (url) {
+                url.searchParams.set("source", "website");
+                url.searchParams.set(
+                  "ref",
+                  safeValue("ref") || "guest-fitness-experience-check"
+                );
 
-              ["utm_source", "utm_medium", "utm_campaign"].forEach(function (name) {
-                var value = safeValue(name);
-                if (value) embedUrl.searchParams.set(name, value);
+                ["utm_source", "utm_medium", "utm_campaign"].forEach(function (name) {
+                  var value = safeValue(name);
+                  if (value) url.searchParams.set(name, value);
+                });
               });
 
               frame.dataset.tallySrc = embedUrl.toString();
+              directLink.href = directUrl.toString();
+
+              function loadEmbed() {
+                var script = document.createElement("script");
+                script.src = "https://tally.so/widgets/embed.js";
+                script.onload = function () {
+                  if (window.Tally) window.Tally.loadEmbeds();
+                  else frame.src = frame.dataset.tallySrc;
+                };
+                script.onerror = function () {
+                  frame.src = frame.dataset.tallySrc;
+                };
+                document.head.appendChild(script);
+              }
+
+              if (!("IntersectionObserver" in window)) {
+                loadEmbed();
+                return;
+              }
+
+              var observer = new IntersectionObserver(function (entries) {
+                if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+                observer.disconnect();
+                loadEmbed();
+              }, { rootMargin: "400px" });
+              observer.observe(frame);
             })();
           </script>
 
-          <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+          <p class="guest-check-workout-help">
+            Already submitted without an email address? <a href="mailto:sofie@topsgyms.com?subject=Guest%20Fitness%20Check%20workout">Email TopsGyms to request your free workout</a>.
+          </p>
 
           <div class="guest-check-privacy">
 
@@ -337,7 +377,7 @@
               <li>Individual submissions are not published as public hotel or property reviews.</li>
               <li>Individual ratings are not displayed publicly.</li>
               <li>TopsGyms may use submitted information internally to understand hospitality fitness opportunities.</li>
-              <li>Optional contact information is only relevant where the form asks for it.</li>
+              <li>Guests can choose to leave an email address to receive the free workout.</li>
             </ul>
 
             <p>
