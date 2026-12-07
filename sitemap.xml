@@ -520,4 +520,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://topsgyms.com/guest-fitness-experience-check/" />
   </url>
 
+  <url>
+    <loc>https://topsgyms.com/hotel-gym-scan-example/</loc>
+  </url>
+  <url>
+    <loc>https://topsgyms.com/hotel-gym-checklist/</loc>
+  </url>
 </urlset>
