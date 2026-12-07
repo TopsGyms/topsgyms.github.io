@@ -10,9 +10,6 @@ const contactStatus =
 
 if (contactForm) {
 
-  const endpoint =
-    "https://formspree.io/f/mjyvwgba";
-
   /* =========================================================
      LANGUAGE
      ========================================================= */
@@ -173,16 +170,6 @@ if (contactForm) {
 
   const originalSubmitText =
     submitButton?.innerHTML;
-
-  /* =========================================================
-     FORM CONFIGURATION
-     ========================================================= */
-
-  contactForm.action =
-    endpoint;
-
-  contactForm.method =
-    "POST";
 
   /* =========================================================
      PRIVACY ACKNOWLEDGEMENT
@@ -368,6 +355,7 @@ if (contactForm) {
 
       event.preventDefault();
 
+      if (submitButton?.disabled) return;
       clearStatus();
 
       if (
@@ -407,7 +395,7 @@ if (contactForm) {
 
         const response =
           await fetch(
-            endpoint,
+            contactForm.action,
             {
               method: "POST",
               body: formData,

@@ -5,9 +5,6 @@ const scanForm =
 
 if (scanForm) {
 
-  const endpoint =
-    "https://formspree.io/f/mbgjodrk";
-
   /* =========================================================
      LANGUAGE
      ========================================================= */
@@ -200,11 +197,9 @@ if (scanForm) {
      FORM CONFIGURATION
      ========================================================= */
 
-  scanForm.action =
-    endpoint;
-
-  scanForm.method =
-    "POST";
+  scanForm.closest(".form-shell")?.classList.add("scan-form--enhanced");
+  scanForm.noValidate = true;
+  progressSteps[0]?.setAttribute("aria-current", "step");
 
   /*
     The checkbox confirms that the visitor
@@ -307,10 +302,14 @@ if (scanForm) {
       }
     );
 
-    scanForm.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    const activeStep = progressSteps.find(
+      (progress) => progress.dataset.progressStep === String(step)
+    );
+    if (activeStep) {
+      activeStep.tabIndex = -1;
+      activeStep.focus({ preventScroll: true });
+      activeStep.scrollIntoView({ block: "start" });
+    }
   }
 
   function validateFirstStep() {
@@ -324,15 +323,15 @@ if (scanForm) {
       return true;
     }
 
-    const requiredFields = [
+    const fields = [
       ...firstPanel.querySelectorAll(
-        "[required]"
+        "input, select, textarea"
       )
     ];
 
     for (
       const field
-      of requiredFields
+      of fields
     ) {
 
       if (
@@ -500,19 +499,25 @@ if (scanForm) {
 
       event.preventDefault();
 
+      if (submitButton?.disabled) return;
       clearStatus();
+
+      if (panels[0]?.classList.contains("is-active")) {
+        nextButton?.click();
+        return;
+      }
 
       if (
         !scanForm.checkValidity()
       ) {
-
-        scanForm.reportValidity();
 
         const invalidField =
           scanForm.querySelector(
             ":invalid"
           );
 
+        if (panels[0]?.contains(invalidField)) showStep(1);
+        invalidField?.reportValidity();
         invalidField?.focus();
 
         return;
@@ -539,7 +544,7 @@ if (scanForm) {
 
         const response =
           await fetch(
-            endpoint,
+            scanForm.action,
             {
               method: "POST",
               body: formData,

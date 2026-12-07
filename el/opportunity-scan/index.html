@@ -12,7 +12,7 @@
 
   <meta
     name="description"
-    content="Αξιολογήστε το γυμναστήριο του ξενοδοχείου σας με το TopsGyms Gym Opportunity Scan. Εντοπίστε ευκαιρίες σε εξοπλισμό, εμπειρία επισκέπτη, διαρρύθμιση και ανάπτυξη."
+    content="Ζητήστε δωρεάν Gym Opportunity Scan χωρίς δέσμευση. Δείτε πώς να βελτιώσετε την εμπειρία των επισκεπτών και πού αξίζει να επενδύσετε στο γυμναστήριο του ξενοδοχείου σας."
   >
 
   <meta
@@ -400,13 +400,15 @@
             Ανακαλύψτε πού μπορεί να βελτιωθεί ο χώρος fitness του ξενοδοχείου ή του resort σας πριν αποφασίσετε τι πρέπει να αλλάξει.
           </p>
 
+          <p class="scan-free-note">Δωρεάν και χωρίς δέσμευση.</p>
+
           <div class="scan-hero-actions">
 
             <a
               class="button button--sand"
               href="#request"
             >
-              Ζητήστε το Gym Opportunity Scan σας
+              Ζητήστε το δωρεάν Gym Opportunity Scan σας
               <span aria-hidden="true">→</span>
             </a>
 
@@ -812,6 +814,8 @@
 
         </div>
 
+        <p class="scan-free-note scan-free-note--form">Δωρεάν και χωρίς δέσμευση.</p>
+
         <div class="form-progress">
 
           <div
@@ -833,7 +837,8 @@
         <form
             data-form-language="el"
           data-scan-form
-          novalidate
+          action="https://formspree.io/f/mbgjodrk"
+          method="post"
         >
 
           <!-- STEP 1 -->
@@ -920,14 +925,14 @@
               <div class="form-field">
 
                 <label for="website">
-                  Ιστότοπος *
+                  Ιστότοπος (προαιρετικό)
                 </label>
 
                 <input
                   id="website"
                   name="website"
                   type="url"
-                  required
+                  autocomplete="url"
                   placeholder="https://"
                 >
 
@@ -1010,11 +1015,11 @@
 
             <div class="form-field form-field--full">
 
-              <span class="form-label">
+              <span class="form-label" id="scan-challenge-label">
                 Ποιος είναι ο βασικός λόγος που εξετάζετε τώρα το γυμναστήριό σας; *
               </span>
 
-              <div class="choice-grid">
+              <div class="choice-grid" role="radiogroup" aria-labelledby="scan-challenge-label" aria-required="true">
 
                 <div class="choice-option">
 

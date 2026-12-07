@@ -18,6 +18,49 @@ const mobileLinks =
     "[data-mobile-navigation] a"
   );
 
+/* Carry campaign tags between pages without browser storage. */
+const campaignParameters = new URLSearchParams();
+const landingParameters = new URLSearchParams(window.location.search);
+
+for (const name of [
+  "campaign", "utm_id", "utm_source", "utm_medium", "utm_campaign",
+  "utm_term", "utm_content", "utm_source_platform"
+]) {
+  const value = landingParameters.get(name)?.trim().slice(0, 200);
+  if (value) campaignParameters.set(name, value);
+}
+
+function withCampaign(href) {
+  const destination = new URL(href, window.location.href);
+
+  if (destination.origin === window.location.origin) {
+    for (const [name, value] of campaignParameters) {
+      if (!destination.searchParams.has(name)) {
+        destination.searchParams.set(name, value);
+      }
+    }
+  }
+
+  return destination.href;
+}
+
+if (campaignParameters.size) {
+  for (const link of document.querySelectorAll('a[href^="/"]')) {
+    const target = new URL(link.href);
+    if (target.pathname.endsWith("/") || target.pathname.endsWith(".html")) {
+      link.href = withCampaign(link.href);
+    }
+  }
+
+  for (const form of document.querySelectorAll("[data-scan-form], [data-contact-form]")) {
+    form.addEventListener("formdata", ({ formData }) => {
+      for (const [name, value] of campaignParameters) {
+        formData.set(name, value);
+      }
+    });
+  }
+}
+
 /* =========================================================
    CURRENT LANGUAGE
    ========================================================= */
@@ -1028,9 +1071,7 @@ function buildLanguageSwitcher(
           ) {
 
             window.location.assign(
-              getLanguageUrl(
-                language.code
-              )
+              withCampaign(getLanguageUrl(language.code))
             );
 
             return;
@@ -1152,8 +1193,17 @@ document.addEventListener(
       event.key === "Escape"
     ) {
 
-      closeMenu();
-      closeLanguageMenus();
+      const openLanguage = document.querySelector(".language-switcher.is-open");
+      if (openLanguage) {
+        closeLanguageMenus();
+        openLanguage.querySelector(".language-trigger")?.focus();
+        return;
+      }
+
+      if (menuButton?.classList.contains("is-open")) {
+        closeMenu();
+        menuButton.focus();
+      }
     }
   }
 );
@@ -1204,11 +1254,11 @@ if (
         );
       },
       {
-        threshold: 0.12,
-        rootMargin:
-          "0px 0px -40px 0px"
+        threshold: 0
       }
     );
+
+  document.documentElement.classList.add("reveal-enabled");
 
   revealElements.forEach(
     (element) => {

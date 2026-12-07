@@ -167,6 +167,27 @@
   border: 0;
 }
 
+.guest-check-form-fallback a,
+.guest-check-workout-help a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guest-check-form-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.guest-check-embed iframe:not([src]) {
+  visibility: hidden;
+}
+
+.guest-check-workout-help {
+  margin-top: 20px;
+}
+
 .guest-check-privacy {
   margin-top: 36px;
   padding-top: 30px;
